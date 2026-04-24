@@ -1,0 +1,43 @@
+/* MODAL OVERLAY */
+.modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; z-index: 200; animation: fadeIn 0.2s ease; }
+.modal { background: var(--bg-white); border-radius: var(--radius-lg); width: 520px; max-width: 95vw; max-height: 90vh; overflow-y: auto; box-shadow: var(--shadow-xl); animation: slideUp 0.3s ease; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+.modal-header { display: flex; align-items: center; justify-content: space-between; padding: 20px 24px; border-bottom: 1px solid var(--border-color); }
+.modal-header h2 { font-size: 18px; font-weight: 700; }
+.modal-close { width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; border-radius: 50%; cursor: pointer; color: var(--text-secondary); background: none; border: none; font-size: 20px; transition: var(--transition); }
+.modal-close:hover { background: var(--bg-light); color: var(--text-primary); }
+
+.modal-body { padding: 24px; }
+.form-group { margin-bottom: 20px; }
+.form-label { display: block; font-size: 14px; font-weight: 600; color: var(--text-primary); margin-bottom: 8px; }
+.form-input { width: 100%; padding: 12px 14px; border: 1.5px solid var(--border-color); border-radius: var(--radius-md); font-size: 14px; color: var(--text-primary); background: var(--bg-white); transition: var(--transition); }
+.form-input:focus { border-color: var(--primary-blue); box-shadow: 0 0 0 3px rgba(27,60,161,0.08); }
+.form-input::placeholder { color: var(--text-muted); }
+.form-input.error { border-color: var(--error-red); }
+.form-error { color: var(--error-red); font-size: 12px; margin-top: 4px; }
+.form-select { width: 100%; padding: 12px 14px; border: 1.5px solid var(--border-color); border-radius: var(--radius-md); font-size: 14px; color: var(--text-primary); background: var(--bg-white); appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236B7280' d='M6 8L1 3h10z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; cursor: pointer; }
+.form-select:focus { border-color: var(--primary-blue); box-shadow: 0 0 0 3px rgba(27,60,161,0.08); }
+
+/* IMAGE UPLOAD */
+.image-upload-area { border: 2px dashed var(--border-color); border-radius: var(--radius-md); padding: 24px; text-align: center; cursor: pointer; transition: var(--transition); }
+.image-upload-area:hover { border-color: var(--primary-blue); background: rgba(27,60,161,0.02); }
+.image-upload-area p { font-size: 13px; color: var(--text-muted); margin-bottom: 4px; }
+.image-upload-area .browse-link { color: var(--primary-blue); font-weight: 600; cursor: pointer; }
+
+.image-preview-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.image-preview { position: relative; width: 60px; height: 60px; border-radius: var(--radius-sm); overflow: hidden; border: 1px solid var(--border-color); }
+.image-preview img { width: 100%; height: 100%; object-fit: cover; }
+.image-preview .remove-btn { position: absolute; top: -6px; right: -6px; width: 20px; height: 20px; border-radius: 50%; background: var(--error-red); color: white; display: flex; align-items: center; justify-content: center; font-size: 10px; cursor: pointer; border: 2px solid white; }
+.add-more-photos { font-size: 13px; color: var(--primary-blue); font-weight: 600; cursor: pointer; background: none; border: none; padding: 0; margin-top: 8px; }
+
+.modal-footer { display: flex; justify-content: flex-end; padding: 16px 24px; border-top: 1px solid var(--border-color); }
+.modal-footer .btn { min-width: 100px; }
+
+/* DELETE CONFIRM */
+.delete-confirm-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; z-index: 300; }
+.delete-confirm { background: white; border-radius: var(--radius-lg); padding: 32px; width: 400px; max-width: 90vw; text-align: center; box-shadow: var(--shadow-xl); }
+.delete-confirm h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+.delete-confirm p { font-size: 14px; color: var(--text-secondary); margin-bottom: 24px; }
+.delete-confirm-actions { display: flex; gap: 12px; justify-content: center; }
